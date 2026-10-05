@@ -1,0 +1,30 @@
+# Maven
+/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-*.local.properties
+
+# Logs
+*.log
+logs/
+
+# Java
+*.class
+hs_err_pid*
+replay_pid*

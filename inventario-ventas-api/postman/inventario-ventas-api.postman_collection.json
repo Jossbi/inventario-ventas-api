@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "inventario-ventas-api",
+    "description": "Colección para probar la API de inventario y ventas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "productId", "value": "1" },
+    { "key": "clientId", "value": "1" },
+    { "key": "saleId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products" }
+        },
+        {
+          "name": "Obtener producto",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/products/{{productId}}" }
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Teclado mecánico\",\n  \"description\": \"Teclado USB para oficina\",\n  \"price\": 45.90,\n  \"stock\": 20\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Teclado mecánico actualizado\",\n  \"description\": \"Teclado USB\",\n  \"price\": 49.90,\n  \"stock\": 15\n}" },
+            "url": "{{baseUrl}}/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Eliminar producto",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/products/{{productId}}" }
+        },
+        {
+          "name": "Validación - producto inválido",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"price\": 0,\n  \"stock\": -1\n}" },
+            "url": "{{baseUrl}}/api/products"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/clients" }
+        },
+        {
+          "name": "Obtener cliente",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/clients/{{clientId}}" }
+        },
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ana Pérez\",\n  \"email\": \"ana.perez@example.com\",\n  \"phone\": \"0990000000\"\n}" },
+            "url": "{{baseUrl}}/api/clients"
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ana Pérez Actualizada\",\n  \"email\": \"ana.perez@example.com\",\n  \"phone\": \"0980000000\"\n}" },
+            "url": "{{baseUrl}}/api/clients/{{clientId}}"
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/clients/{{clientId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        {
+          "name": "Listar ventas",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/sales" }
+        },
+        {
+          "name": "Obtener venta",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/sales/{{saleId}}" }
+        },
+        {
+          "name": "Registrar venta",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"clientId\": 1,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/sales"
+          }
+        },
+        {
+          "name": "Venta con stock insuficiente",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"clientId\": 1,\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 999999\n    }\n  ]\n}" },
+            "url": "{{baseUrl}}/api/sales"
+          }
+        }
+      ]
+    }
+  ]
+}
