@@ -27,5 +27,4 @@ La solución separa la autenticación de la herramienta de la identidad de conex
  Resultado / valor
 Centraliza tareas de mantenimiento de la fuerza comercial, reduce pasos manuales, facilita la consulta de estructura y movimientos y mejora la trazabilidad de las operaciones.
 
-## Nota de confidencialidad
-Esta ficha es una descripción de portafolio, no documentación de instalación del sistema interno. No publicar scripts, nombres de usuarios, credenciales, hashes, configuración de red, nombres de servidores, datos personales, esquemas privados ni detalles que permitan acceder a sistemas de la organización. Antes de hacer pública cualquier información, confirmar autorización y revisar las políticas de confidencialidad. Los detalles se han generalizado deliberadamente.
+
